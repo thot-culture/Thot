@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="titre description">
+  <title id="titre">De l’orange au cerveau</title>
+  <desc id="description">Coupe de profil : des molécules quittent une orange, entrent par le nez et atteignent l’épithélium. Le signal passe ensuite par le bulbe vers le cerveau.</desc>
+  <defs>
+<linearGradient id="fond" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#122235"/><stop offset="1" stop-color="#285362"/></linearGradient>
+<radialGradient id="orange" cx=".35" cy=".24" r=".75"><stop stop-color="#ffd17a"/><stop offset=".7" stop-color="#f39044"/><stop offset="1" stop-color="#c85826"/></radialGradient>
+<marker id="signal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#7753a2"/></marker>
+</defs>
+<rect width="1200" height="630" fill="url(#fond)"/>
+<circle cx="780" cy="315" r="248" fill="none" stroke="#60858b" stroke-width="1"/>
+<circle cx="780" cy="315" r="274" fill="none" stroke="#50777e" stroke-width="1" stroke-dasharray="2 12"/>
+<path d="M128 497H1065" stroke="#426975" stroke-width="1"/>
+<g transform="translate(192 464)">
+  <ellipse cx="0" cy="37" rx="96" ry="12" fill="#15293a"/>
+  <path d="M-50 13C-99-31-59-106-1-96C53-104 87-51 63-4C41 41-15 52-50 13Z" fill="url(#orange)" stroke="#ffbd6b" stroke-width="2"/>
+  <path d="M-21-83C-15-112 14-131 66-116C50-90 17-78-21-83Z" fill="#7ebb90"/>
+  <path d="M-25-81Q11-100 44-109" fill="none" stroke="#35695a" stroke-width="2"/>
+  <path d="M38-59C94-73 123-33 113 13C69 43 23 19 13-21Z" fill="#ef9242" stroke="#ffd394" stroke-width="3"/>
+  <path d="M42-51C84-62 111-28 103 8C69 31 34 15 23-20Z" fill="#ffc676"/>
+  <path d="M68-15L43-50M68-15L87-45M68-15L104-12M68-15L84 17M68-15L43 12M68-15L25-21" stroke="#fff0b8" stroke-width="3"/>
+</g>
+<g transform="translate(230 -45) scale(1.38)"><path d="M367 79C472 35 576 58 603 149C629 233 592 310 548 353L553 421H393L392 383C366 385 317 395 306 366L307 331L291 312L301 290L264 278Q250 272 264 254L303 206C303 155 323 108 367 79Z" fill="#f3d9c2" stroke="#284553" stroke-width="3"/>
+<path d="M349 158C356 128 379 107 409 101C429 78 471 74 494 88C527 83 568 107 574 131C593 144 597 171 585 191C597 218 572 247 553 252C546 272 522 277 500 268C477 285 451 271 442 252C416 255 399 241 392 222C371 220 351 204 353 184Q341 175 349 158Z" fill="#dfb9a8" stroke="#925e5c" stroke-width="2"/>
+<path d="M377 144q-9 24 11 33t12 26m8-91q-9 20 9 23t6 30q-9 15 3 26m32-92q-16 12-4 30t-5 25q-13 12 1 32m40-81q-17 18-11 38t-3 44q-16 14-1 35m48-102q-22 8-16 30t-10 45m55-39q-7 11 0 25t-12 25m-46 17q14-15 37-6m-89 5q-5 12 6 22" fill="none" stroke="#aa766e" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M282 274C296 262 300 237 323 226C345 215 389 207 426 223C440 232 441 249 435 264L430 291C436 309 449 326 444 357L427 373C434 343 415 325 417 300V275C390 284 349 276 320 280Q299 282 282 274Z" fill="#fff9ee" stroke="#aa796c" stroke-width="2"/>
+<path d="M306 260q24-32 84-26m-74 32q26-18 74-19m-66 23q29-10 65-10" fill="none" stroke="#ca9988" stroke-width="2" stroke-linecap="round"/>
+<path d="M301 310C325 294 375 290 418 301L421 322C389 303 371 333 338 331Q315 331 301 310Z" fill="#edb7ac" stroke="#aa796c" stroke-width="2"/>
+<path d="M326 195q-6-4-16 0M289 275l9-4" fill="none" stroke="#6b4c4a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M327 208L386 202" fill="none" stroke="#59575b" stroke-width="4" stroke-dasharray="4 3"/>
+<path d="M341 221Q340 208 345 195M352 218Q350 207 355 194M363 217Q360 204 365 195" fill="none" stroke="#674485" stroke-width="2"/>
+<path d="M333 223Q356 214 381 217" fill="none" stroke="#176f72" stroke-width="9" stroke-linecap="round"/>
+<path d="M370 192C401 197 419 212 448 222" fill="none" stroke="#674485" stroke-width="5" stroke-linecap="round"/>
+<path d="M335 194C339 182 359 179 372 185C380 188 384 195 372 198C354 204 340 201 335 194Z" fill="#bd9bcd" stroke="#674485" stroke-width="2"/>
+<path d="M372 192C402 193 420 224 450 222S505 188 527 182" fill="none" stroke="#7753a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#signal)"/>
+<path d="M463 219l20-11" fill="none" stroke="#fff3cb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M291 393C380 325 445 373 515 349C570 333 602 282 700 260" stroke="#fecf86" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
+<g fill="#ffc278" stroke="#172c3c" stroke-width="2">
+  <circle cx="320" cy="374" r="8"/><circle cx="364" cy="354" r="6"/><circle cx="420" cy="353" r="10"/><circle cx="476" cy="355" r="5"/><circle cx="536" cy="341" r="8"/><circle cx="590" cy="309" r="6"/><circle cx="648" cy="274" r="5"/>
+</g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="405" viewBox="0 0 720 405" role="img" aria-labelledby="titre description">
+  <title id="titre">L’épithélium olfactif à l’échelle microscopique</title>
+  <desc id="description">Des molécules diffusent dans le mucus et approchent des récepteurs protéiques sur les cils. Les neurones sensoriels, leurs axones, les cellules de soutien et les cellules basales sont également distingués.</desc>
+  <defs><marker id="stimulus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#a34219"/></marker></defs>
+<rect width="720" height="405" rx="24" fill="#eef3ef"/>
+<path d="M85 100Q145 85 210 100T335 100T460 100T635 100V172H85Z" fill="#c6e8df"/>
+<rect x="85" y="172" width="550" height="165" fill="#f2d5bf"/>
+<path d="M85 173H635M85 337H635" fill="none" stroke="#9d7469" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<g fill="#e1a98e" stroke="#a5776a" stroke-width="2">
+  <path d="M130 174h55q-6 68-25 98q-11 9-16-10Z"/><path d="M314 174h68l-19 88q-15 30-28 1Z"/><path d="M539 174h57l-14 91q-12 16-21 0Z"/>
+  <ellipse cx="188" cy="315" rx="24" ry="12"/><ellipse cx="380" cy="314" rx="26" ry="12"/><ellipse cx="518" cy="317" rx="22" ry="12"/>
+</g>
+<g fill="#987183"><ellipse cx="157" cy="213" rx="7" ry="11"/><ellipse cx="349" cy="211" rx="7" ry="11"/><ellipse cx="568" cy="213" rx="7" ry="11"/></g>
+<g fill="#a8d7ce" stroke="#176f72" stroke-width="3">
+  <path d="M246 160v57c-32 14-31 63 1 71v81h10v-81c34-12 34-56 1-71v-57Z"/><path d="M455 160v66c-27 8-30 52 0 65v78h11v-78c30-13 30-55 1-65v-66Z"/>
+  <circle cx="252" cy="156" r="10"/><circle cx="461" cy="156" r="10"/>
+</g>
+<g fill="#176f72"><ellipse cx="252" cy="256" rx="12" ry="16"/><ellipse cx="461" cy="262" rx="10" ry="14"/></g>
+<path d="M248 152q-20-19-62-14m65 13q-4-22-40-26m45 26q18-20 66-13m136 14q-24-20-63-14m66 13q-8-27-33-30m37 30q20-25 64-15" fill="none" stroke="#176f72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<g fill="#674485"><path d="M213 130l4-7 8 2 1 7-5 5zM286 136l5-8 8 2 1 7-6 6zM421 135l4-8 8 1 1 7-6 5zM498 134l3-7 8-1 4 7-5 6z"/></g>
+<g fill="#cd6b31" stroke="#a34219" stroke-width="1.5"><circle cx="199" cy="70" r="7"/><circle cx="234" cy="56" r="8"/><circle cx="301" cy="69" r="8"/><circle cx="415" cy="73" r="7"/><circle cx="501" cy="52" r="7"/></g>
+<path d="M298 84L293 124" fill="none" stroke="#a34219" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5" marker-end="url(#stimulus)"/>
+<path d="M233 56L165 48" fill="none" stroke="#203b48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="233" cy="56" r="3" fill="#203b48"/><circle cx="165" cy="48" r="14" fill="#14263b" stroke="#fff9ee" stroke-width="2"/><text x="165" y="53" fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">1</text><path d="M593 116L664 102" fill="none" stroke="#203b48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="593" cy="116" r="3" fill="#203b48"/><circle cx="664" cy="102" r="14" fill="#14263b" stroke="#fff9ee" stroke-width="2"/><text x="664" y="107" fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">2</text>
+<path d="M188 138L51 135" fill="none" stroke="#203b48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="188" cy="138" r="3" fill="#203b48"/><circle cx="51" cy="135" r="14" fill="#14263b" stroke="#fff9ee" stroke-width="2"/><text x="51" y="140" fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">3</text><path d="M426 131L638 63" fill="none" stroke="#203b48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="426" cy="131" r="3" fill="#203b48"/><circle cx="638" cy="63" r="14" fill="#14263b" stroke="#fff9ee" stroke-width="2"/><text x="638" y="68" fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">4</text>
+<path d="M476 263L658 266" fill="none" stroke="#203b48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="476" cy="263" r="3" fill="#203b48"/><circle cx="658" cy="266" r="14" fill="#14263b" stroke="#fff9ee" stroke-width="2"/><text x="658" y="271" fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">5</text><path d="M350 212L396 198" fill="none" stroke="#203b48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="350" cy="212" r="3" fill="#203b48"/><circle cx="396" cy="198" r="14" fill="#14263b" stroke="#fff9ee" stroke-width="2"/><text x="396" y="203" fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">6</text>
+<path d="M189 315L53 305" fill="none" stroke="#203b48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="189" cy="315" r="3" fill="#203b48"/><circle cx="53" cy="305" r="14" fill="#14263b" stroke="#fff9ee" stroke-width="2"/><text x="53" y="310" fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">7</text><path d="M461 365L545 369" fill="none" stroke="#203b48" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="461" cy="365" r="3" fill="#203b48"/><circle cx="545" cy="369" r="14" fill="#14263b" stroke="#fff9ee" stroke-width="2"/><text x="545" y="374" fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700">8</text>
+
+</svg>

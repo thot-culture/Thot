@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="463" viewBox="0 0 720 463" role="img" aria-labelledby="titre description">
+  <title id="titre">Traitement cérébral des odeurs</title>
+  <desc id="description">Les fibres venant de l’épithélium rejoignent les glomérules du bulbe. Le bulbe envoie des signaux à plusieurs régions primaires. L’hippocampe et le cortex orbitofrontal appartiennent à des réseaux associés.</desc>
+  <defs><marker id="liaison" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#674485"/></marker></defs>
+<rect width="720" height="463" rx="24" fill="#eef3ef"/>
+<rect x="314" y="39" width="202" height="367" rx="22" fill="#ddd8ed"/>
+<rect x="532" y="39" width="164" height="367" rx="22" fill="#d3e6e2"/>
+<text x="415" y="74" font-family="system-ui,sans-serif" font-size="18" fill="#203b48" text-anchor="middle">Régions primaires</text>
+<text x="614" y="74" font-family="system-ui,sans-serif" font-size="17" fill="#203b48" text-anchor="middle">Réseaux associés</text>
+<path d="M137 211h29m127-5q17 0 22-60h18m-40 67h40m-40 9q20 16 24 100h16" fill="none" stroke="#674485" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#liaison)"/>
+<path d="M497 136h47m-48 18Q544 190 527 240T548 295m-51-77q38-19 48-56m-48 155h47" fill="none" stroke="#176f72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M418 165v21m0 62v41" fill="none" stroke="#674485" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<rect x="19" y="177" width="113" height="72" rx="15" fill="#fffaf1" stroke="#a4b9b6" stroke-width="1.5"/><text x="75" y="208" font-family="system-ui,sans-serif" font-size="16" fill="#203b48" text-anchor="middle">Épithélium</text><text x="75" y="230" font-family="system-ui,sans-serif" font-size="16" fill="#203b48" text-anchor="middle">olfactif</text>
+<rect x="174" y="163" width="112" height="103" rx="15" fill="#fffaf1" stroke="#a4b9b6" stroke-width="1.5"/><text x="230" y="194" font-family="system-ui,sans-serif" font-size="19" fill="#203b48" text-anchor="middle">Bulbe</text><text x="230" y="247" font-family="system-ui,sans-serif" font-size="15" fill="#203b48" text-anchor="middle">Glomérules</text><g fill="#a580bd" stroke="#674485" stroke-width="1.5"><circle cx="215" cy="215" r="6"/><circle cx="230" cy="215" r="6"/><circle cx="245" cy="215" r="6"/></g>
+<text x="147" y="272" font-family="system-ui,sans-serif" font-size="15" fill="#203b48" text-anchor="middle">Fibres</text>
+<text x="147" y="290" font-family="system-ui,sans-serif" font-size="15" fill="#203b48" text-anchor="middle">olfactives</text>
+<rect x="340" y="111" width="157" height="54" rx="15" fill="#fffaf1" stroke="#a4b9b6" stroke-width="1.5"/><text x="419" y="145" font-family="system-ui,sans-serif" font-size="17" fill="#203b48" text-anchor="middle">Cortex piriforme</text>
+<rect x="340" y="188" width="157" height="60" rx="15" fill="#fffaf1" stroke="#a4b9b6" stroke-width="1.5"/><text x="419" y="213" font-family="system-ui,sans-serif" font-size="16" fill="#203b48" text-anchor="middle">Régions de</text><text x="419" y="235" font-family="system-ui,sans-serif" font-size="17" fill="#203b48" text-anchor="middle">l’amygdale</text>
+<rect x="340" y="288" width="157" height="61" rx="15" fill="#fffaf1" stroke="#a4b9b6" stroke-width="1.5"/><text x="419" y="314" font-family="system-ui,sans-serif" font-size="17" fill="#203b48" text-anchor="middle">Cortex</text><text x="419" y="336" font-family="system-ui,sans-serif" font-size="17" fill="#203b48" text-anchor="middle">entorhinal</text>
+<rect x="548" y="110" width="132" height="63" rx="15" fill="#fffaf1" stroke="#a4b9b6" stroke-width="1.5"/><text x="614" y="134" font-family="system-ui,sans-serif" font-size="16" fill="#203b48" text-anchor="middle">Cortex</text><text x="614" y="156" font-family="system-ui,sans-serif" font-size="17" fill="#203b48" text-anchor="middle">orbitofrontal</text>
+<rect x="548" y="287" width="132" height="63" rx="15" fill="#fffaf1" stroke="#a4b9b6" stroke-width="1.5"/><text x="614" y="325" font-family="system-ui,sans-serif" font-size="17" fill="#203b48" text-anchor="middle">Hippocampe</text>
+<path d="M33 428h33" fill="none" stroke="#674485" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#liaison)"/><text x="76" y="434" font-family="system-ui,sans-serif" font-size="15" fill="#203b48" text-anchor="start">Trajet depuis le bulbe</text>
+<path d="M340 428h34" fill="none" stroke="#176f72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/><text x="383" y="434" font-family="system-ui,sans-serif" font-size="15" fill="#203b48" text-anchor="start">Connexions au sein des réseaux</text>
+
+</svg>
