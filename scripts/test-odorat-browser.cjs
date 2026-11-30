@@ -145,8 +145,16 @@ async function documents(browser) {
   await page.addStyleTag({ content: 'html { zoom: 2; }' });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
   await page.addStyleTag({ content: 'html { zoom: 1; font-size: 200%; }' });
-  await page.setViewportSize({ width: 320, height: 640 });
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+  await page.locator('#odorat-concentration').fill('90');
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    const overlaps = await page.locator('.odorat-profil').evaluateAll(charts => charts.some(chart => {
+      const values = [...chart.querySelectorAll('.odorat-valeur')].map(node => node.getBoundingClientRect());
+      return values.some((value, i) => i > 0 && value.top === values[i - 1].top && value.left < values[i - 1].right);
+    }));
+    assert.ok(!overlaps, 'Les valeurs restent lisibles avec le texte agrandi à ' + width + ' px.');
+  }
   await page.close();
 
   const noJs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });

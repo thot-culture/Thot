@@ -122,12 +122,13 @@
 
 .odorat-profils {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
   gap: .6rem;
   margin-bottom: 1rem;
 }
 
 .odorat-profil {
+  container-type: inline-size;
   min-width: 0;
   padding: .5rem .3rem;
   border: 1px solid var(--odorat-border);
@@ -153,6 +154,13 @@
   padding: 0;
   list-style: none;
   text-align: center;
+}
+
+@container (max-width: 8rem) {
+  .odorat-profil ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: .5rem;
+  }
 }
 
 .odorat-profil li {
