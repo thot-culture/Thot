@@ -38,6 +38,10 @@
   .article-odorat .sommaire { grid-area: 1 / 2; }
 }
 
+@media (max-width: 710px) {
+  body.article-odorat > header[data-site-header] .retour { order: 1; }
+}
+
 @media (max-width: 420px) {
   .article-odorat .sommaire ol { grid-template-columns: minmax(0, 1fr); }
 }

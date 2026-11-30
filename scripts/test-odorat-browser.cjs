@@ -106,6 +106,14 @@ async function documents(browser) {
   await page.keyboard.press('Escape');
   assert.equal(await menu.getAttribute('aria-expanded'), 'false');
   assert.ok(await menu.evaluate(el => document.activeElement === el));
+  assert.ok(await page.locator('header .retour').evaluate(link => {
+    const header = link.closest('header');
+    const ready = link.getBoundingClientRect().top;
+    header.removeAttribute('data-menu-ready');
+    const before = link.getBoundingClientRect().top;
+    header.setAttribute('data-menu-ready', '');
+    return Math.abs(before - ready) <= 1;
+  }));
   const summary = page.locator('.sommaire-details summary');
   await summary.focus();
   assert.ok(await summary.evaluate(el => getComputedStyle(el).outlineWidth === '3px'));
