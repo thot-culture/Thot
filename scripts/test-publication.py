@@ -94,10 +94,16 @@ class PublicationTests(unittest.TestCase):
 
     def test_review_has_no_publication_date(self):
         self.record.update(in_review=True, published=None, editorial_updated=None)
+        del self.record['author']
         self.save()
+        with self.assertRaisesRegex(ValueError, 'Non-indexation manquante'):
+            sync.outputs(self.root)
+        with (self.root / 'articles/essai-1917.html').open('a', encoding='utf-8') as article:
+            article.write('<meta name="robots" content="noindex">')
         planned = sync.outputs(self.root)
         self.assertIn('En relecture', planned[self.root / 'bibliotheque.html'])
         self.assertNotIn('<lastmod>', planned[self.root / 'sitemap.xml'])
+        self.assertNotIn('articles/essai-1917.html', planned[self.root / 'sitemap.xml'])
         self.record['published'] = '2026-11-03'
         self.save()
         with self.assertRaises(ValueError):

@@ -109,7 +109,7 @@ def audit(root=ROOT):
         for previous, current in zip(page.headings, page.headings[1:]):
             if int(current[0][1]) > int(previous[0][1]) + 1:
                 warnings.append(name + ' : saut de niveau ' + previous[0] + ' → ' + current[0])
-        if not page.noindex:
+        if not page.noindex or name.startswith('articles/'):
             for key in ('og:title', 'og:description', 'og:type', 'og:image', 'og:image:alt'):
                 if not page.one(key):
                     fail(name, key + ' absent, vide ou multiple')
@@ -146,18 +146,22 @@ def audit(root=ROOT):
                 fail(name, 'un bloc Article attendu')
                 continue
             data = data[0]
-            if page.noindex:
-                fail(name, 'article publié en noindex')
+            in_review = record.get('in_review') is True
+            author = record.get('author')
+            if page.noindex != in_review:
+                fail(name, 'noindex et statut de relecture contradictoires')
+            if (data.get('creativeWorkStatus') == 'Draft') != in_review:
+                fail(name, 'statut de relecture structuré contradictoire')
             for actual, expected, field in ((page.titles, [record['seo']['title']], 'title'),
                     (page.one('description'), record['seo']['description'], 'description'),
                     (h1, [' '.join(record['headline'].split())], 'H1'),
-                    (data.get('author'), record['author'], 'auteur'),
+                    (data.get('author'), author, 'auteur'),
                     (data.get('headline'), record['headline'], 'headline'),
                     (data.get('datePublished'), record['published'], 'datePublished'),
                     (data.get('dateModified'), record.get('editorial_updated', config['editorial_updated']), 'dateModified')):
                 if actual != expected:
                     fail(name, field + ' différent de la notice')
-            if record.get('in_review') is True:
+            if in_review:
                 if 'datePublished' in data or 'dateModified' in data:
                     fail(name, 'date de publication annoncée en relecture')
             else:
@@ -170,7 +174,8 @@ def audit(root=ROOT):
             image = data.get('image')
             if image not in (base + record['social']['image'], [base + record['social']['image']]):
                 fail(name, 'image structurée différente de la notice')
-            if not data.get('description') or not data.get('author', {}).get('name'):
+            if not data.get('description') or ((author is not None or not in_review)
+                                               and not (data.get('author') or {}).get('name')):
                 fail(name, 'description structurée ou auteur absent')
             image_path = root / record['social']['image']
             try:
@@ -183,7 +188,7 @@ def audit(root=ROOT):
             except (OSError, ValueError):
                 fail(name, 'image sociale locale illisible')
             text = (root / name).read_text(encoding='utf-8')
-            if record['author']['name'] not in text.split('</head>', 1)[-1]:
+            if author and author['name'] not in text.split('</head>', 1)[-1]:
                 fail(name, 'auteur non affiché dans le corps')
             visible_dates = re.findall(r'<time\b[^>]*datetime="([^"]+)"', text.split('</head>', 1)[-1])
             for value in (record['published'], record.get('editorial_updated', config['editorial_updated'])):

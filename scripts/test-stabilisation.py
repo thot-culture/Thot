@@ -41,8 +41,10 @@ def static_checks():
     # reconstruit, six articles et trois pages d'information sont publiés.
     htmls = [*ROOT.glob('*.html'), *(ROOT/'articles').glob('*.html'), *(ROOT/'explorer').rglob('*.html')]
     public = 'https://thot-culture.github.io/Thot/'
+    records = json.loads((ROOT/'assets/article-editorial.json').read_text(encoding='utf-8'))['articles']
+    excluded = {'404.html'} | {f"articles/{row['slug']}.html" for row in records if row.get('in_review') is True}
     expected = {public if p.name == 'index.html' else public+p.relative_to(ROOT).as_posix()
-                for p in htmls if p.name != '404.html'}
+                for p in htmls if p.relative_to(ROOT).as_posix() not in excluded}
     listed = [node.text for node in ET.fromstring((ROOT/'sitemap.xml').read_text(encoding='utf-8'))
               .findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     assert len(listed) == len(set(listed)) and set(listed) == expected, 'Inventaire du sitemap divergent'

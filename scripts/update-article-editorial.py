@@ -42,13 +42,16 @@ def set_meta(html, key, value, attribute="property"):
 
 def update_seo(html, record, config):
     """Une seule notice pour les métadonnées ; le corps de l'article est conservé."""
+    in_review = record.get("in_review") is True
+    author = record.get("author")
     for value in (record["seo"]["title"], record["seo"]["description"],
-                  record["headline"], record["author"].get("name"),
-                  record["social"]["alt"]):
+                  record["headline"], record["social"]["alt"]):
         if not isinstance(value, str) or not value.strip():
             raise ValueError("Métadonnée éditoriale vide : " + record["slug"])
-    if record["author"].get("@type") not in ("Person", "Organization"):
-        raise ValueError("Auteur Person ou Organization attendu")
+    if author is not None or not in_review:
+        if (not isinstance(author, dict) or author.get("@type") not in ("Person", "Organization")
+                or not isinstance(author.get("name"), str) or not author["name"].strip()):
+            raise ValueError("Auteur Person ou Organization attendu")
     h1 = re.findall(r'<h1\b[^>]*>([\s\S]*?)</h1>', html)
     clean = lambda text: " ".join(unescape(re.sub(r'<[^>]+>', '', text)).split())
     if len(h1) != 1 or clean(h1[0]) != clean(record["headline"]):
@@ -72,13 +75,20 @@ def update_seo(html, record, config):
     pattern = r'<link\b[^>]*rel="canonical"[^>]*>'
     html = re.sub(pattern, lambda _: tag, html) if re.search(pattern, html) else html.replace('</head>', tag + '\n</head>', 1)
     pattern = r'(<script\b[^>]*type="application/ld\+json"[^>]*>)([\s\S]*?)(</script>)'
-    def set_dates(data):
-        if record.get("in_review") is True:
+    def set_editorial_fields(data):
+        if author is None:
+            data.pop("author", None)
+        else:
+            data["author"] = author
+        if in_review:
             data.pop("datePublished", None)
             data.pop("dateModified", None)
+            data["creativeWorkStatus"] = "Draft"
         else:
             data["datePublished"] = record["published"]
             data["dateModified"] = record.get("editorial_updated", config["editorial_updated"])
+            if data.get("creativeWorkStatus") == "Draft":
+                del data["creativeWorkStatus"]
 
     found = []
     def structured(match):
@@ -87,8 +97,8 @@ def update_seo(html, record, config):
             return match[0]
         found.append(True)
         before = dict(data)
-        data.update(headline=record["headline"], author=record["author"])
-        set_dates(data)
+        data["headline"] = record["headline"]
+        set_editorial_fields(data)
         image = config["base_url"] + record["social"]["image"]
         data["image"] = [image] if isinstance(data.get("image"), list) else image
         page = data.get("mainEntityOfPage")
@@ -107,10 +117,10 @@ def update_seo(html, record, config):
     if not found:
         data = {"@context": "https://schema.org", "@type": "Article",
                 "headline": record["headline"], "description": record["social"]["description"],
-                "author": record["author"], "publisher": {"@type": "Organization", "name": "THOT"},
+                "publisher": {"@type": "Organization", "name": "THOT"},
                 "mainEntityOfPage": canonical, "inLanguage": "fr-FR",
                 "image": config["base_url"] + record["social"]["image"]}
-        set_dates(data)
+        set_editorial_fields(data)
         block = '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2).replace('<', '\\u003c') + '\n</script>'
         html = html.replace('</head>', block + '\n</head>', 1)
     return prefix + html + suffix
@@ -169,8 +179,9 @@ def update(html, record, config):
         refs = set(re.findall(r'<li\b[^>]*id="(ref\d+)"', html))
         if refs != set(record["sources"]):
             raise ValueError(f"Références du registre contradictoires : {slug}")
-        if data.get("creativeWorkStatus") == "Draft" or re.search(r'<meta[^>]*name="robots"[^>]*content="[^"]*noindex', html):
-            raise ValueError(f"Article encore en brouillon : {slug}")
+        noindex = bool(re.search(r'<meta[^>]*name="robots"[^>]*content="[^"]*\bnoindex\b', html))
+        if noindex != (record.get("in_review") is True) or noindex != (data.get("creativeWorkStatus") == "Draft"):
+            raise ValueError(f"Statut de relecture et indexation contradictoires : {slug}")
         if data.get("image") != config["base_url"] + record["social"]["image"]:
             raise ValueError(f"Image sociale contradictoire : {slug}")
         card = record["social"]

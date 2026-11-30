@@ -87,6 +87,24 @@ class SEOTests(unittest.TestCase):
         self.mutate('</head>', '<meta name="robots" content="noindex"></head>')
         self.assertTrue(any('noindex' in e for e in seo.audit(self.root)['errors']))
 
+    def test_in_review_without_attribution_or_dates(self):
+        self.record.update(in_review=True, published=None, editorial_updated=None)
+        self.record.pop('author')
+        (self.root / 'assets/article-editorial.json').write_text(json.dumps(self.config), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'indexation contradictoires'):
+            editorial.update(self.raw, self.record, self.config)
+        raw = self.raw.replace('</head>', '<meta name="robots" content="noindex"></head>')
+        raw = raw[:raw.index('<p>La rédaction THOT')] + raw[raw.index('<p>Un fait sourcé.'):]
+        page = editorial.update(raw, self.record, self.config)
+        self.article.write_text(page, encoding='utf-8')
+        sitemap = self.root / 'sitemap.xml'
+        sitemap.write_text(sitemap.read_text(encoding='utf-8').replace(
+            '<url><loc>' + self.base + 'articles/nouveau-1917.html</loc></url>', ''), encoding='utf-8')
+        data, = seo.Page(page).schemas
+        self.assertEqual(data['creativeWorkStatus'], 'Draft')
+        self.assertFalse({'datePublished', 'dateModified', 'author'} & data.keys())
+        self.assertEqual(seo.audit(self.root)['errors'], [])
+
     def test_canonical_losing_project_prefix_is_rejected(self):
         self.mutate(self.base + 'articles/nouveau-1917.html', 'https://thot-culture.github.io/articles/nouveau-1917.html')
         self.assertTrue(any('canonique' in e for e in seo.audit(self.root)['errors']))
