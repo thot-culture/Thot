@@ -162,7 +162,7 @@
         return 'R' + (best + 1) + ' répond à ' + format.format(reference[best]) +
           ' pour ' + round.answer + ' et à ' + format.format(comparison[best]) + ' pour ' + name;
       });
-      return 'À cette concentration, ' + discriminants.join('. ') + '.';
+      return 'À ' + concentration.value + ' % de concentration, ' + discriminants.join('. ') + '.';
     }
 
     runGame(section, {
@@ -252,7 +252,11 @@
       show();
     }
 
-    buttons.forEach((button, i) => button.addEventListener('click', () => free(i)));
+    buttons.forEach((button, i) => {
+      const select = () => free(i);
+      button.addEventListener('click', select);
+      markers[i].querySelector('circle').addEventListener('click', select);
+    });
     controls.libre.addEventListener('click', () => free(mode === 'guide' ? guidedPoints[index][0] - 1 : index));
     controls.suivre.addEventListener('click', () => {
       if (timer !== null) return;

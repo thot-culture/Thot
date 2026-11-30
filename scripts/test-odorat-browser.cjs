@@ -236,7 +236,10 @@ async function games(browser) {
         }
         const feedback = await result.innerText();
         assert.match(feedback, correct ? /^Bonne réponse\./ : /^Réponse incorrecte\./);
-        if (mode === 'profils') assert.match(feedback, /R[1-6] répond à/);
+        if (mode === 'profils') {
+          assert.match(feedback, new RegExp('À ' + await range.inputValue() + ' % de concentration, R[1-6] répond à'));
+          await range.fill('60');
+        }
         if (mode === 'sens') assert.equal(await game.locator('progress').getAttribute('value'), String(round + 1));
         await buttons.evaluateAll(nodes => nodes.forEach(button => button.click()));
         assert.equal(await result.innerText(), feedback);
@@ -282,6 +285,8 @@ async function map(browser) {
     assert.equal(await map.locator('[data-repere].is-selected').count(), 1);
   }
   assert.deepEqual(await map.locator('[data-segment].is-selected').evaluateAll(nodes => nodes.map(n => n.dataset.segment)), ['1']);
+  await map.locator('[data-repere="8"] circle').tap();
+  assert.match(await heading.innerText(), /^8\./);
   await command('suivre').tap();
   assert.match(await heading.innerText(), /^1\./);
   await page.clock.runFor(6600);

@@ -277,6 +277,7 @@
   fill: #fffdfa;
   stroke: #54636b;
   stroke-width: 1.5px;
+  cursor: pointer;
 }
 
 .odorat-reperes .is-selected line { stroke: #113d42; stroke-width: 2.5px; }
