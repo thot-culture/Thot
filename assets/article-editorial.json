@@ -1126,9 +1126,9 @@
     {
       "slug": "comment-fonctionne-odorat",
       "layout": "authored",
-      "in_review": true,
-      "published": null,
-      "editorial_updated": null,
+      "published": "2026-12-01",
+      "editorial_updated": "2026-12-01",
+      "author": null,
       "headline": "Comment fonctionne notre odorat ?",
       "seo": {
         "title": "Comment fonctionne notre odorat ? | THOT",

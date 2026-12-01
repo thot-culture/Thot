@@ -48,7 +48,8 @@ def update_seo(html, record, config):
                   record["headline"], record["social"]["alt"]):
         if not isinstance(value, str) or not value.strip():
             raise ValueError("Métadonnée éditoriale vide : " + record["slug"])
-    if author is not None or not in_review:
+    # Un auteur explicitement absent préserve un article validé sans signature.
+    if author is not None or (not in_review and "author" not in record):
         if (not isinstance(author, dict) or author.get("@type") not in ("Person", "Organization")
                 or not isinstance(author.get("name"), str) or not author["name"].strip()):
             raise ValueError("Auteur Person ou Organization attendu")

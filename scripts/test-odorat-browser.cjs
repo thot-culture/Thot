@@ -137,9 +137,21 @@ async function documents(browser) {
     await citation.click();
     assert.equal(new URL(page.url()).hash, '#' + id);
   }
-  assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex');
-  const sitemap = await (await page.request.get(base + 'sitemap.xml')).text();
-  assert.ok(!sitemap.includes(slug));
+  const canonical = 'https://thot-culture.github.io/Thot/articles/' + slug + '.html';
+  const date = '2026-12-01';
+  assert.equal(await page.locator('meta[name=robots], meta[name=googlebot]').count(), 0);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical);
+  assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical);
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(data['@type'], 'Article');
+  assert.equal(data.datePublished, date);
+  assert.equal(data.dateModified, date);
+  assert.equal(data.mainEntityOfPage, canonical);
+  assert.notEqual(data.creativeWorkStatus, 'Draft');
+  assert.equal(await page.locator('.entete .meta time').getAttribute('datetime'), date);
+  const sitemap = await page.request.get(base + 'sitemap.xml');
+  assert.ok(sitemap.ok());
+  assert.ok((await sitemap.text()).includes('<loc>' + canonical + '</loc><lastmod>' + date + '</lastmod>'));
 
   await page.setViewportSize({ width: 640, height: 640 });
   await page.addStyleTag({ content: 'html { zoom: 2; }' });
@@ -346,7 +358,7 @@ async function library(browser) {
   await page.goto(base + 'bibliotheque.html');
   const search = page.locator('#article-search');
   const card = page.locator('.article-card').filter({ hasText: 'Comment fonctionne notre odorat' });
-  assert.match(await card.innerText(), /En relecture/);
+  assert.equal(await card.locator('time').getAttribute('datetime'), '2026-12-01');
   assert.match(await card.innerText(), /9 min de lecture/);
   await page.locator('[data-filter="sciences"]').click();
   await search.fill('anosmie');
@@ -357,7 +369,7 @@ async function library(browser) {
   await page.close();
   const reading = JSON.parse(readFileSync(resolve(root, 'assets/reading-times.json'))).articles[slug];
   assert.deepEqual(reading, { words: 1725, minutes: 9 });
-  console.log('PASS : carte Sciences, recherche, durée et statut, accueil et sitemap sans l’article.');
+  console.log('PASS : carte Sciences, recherche, durée et date de publication.');
 }
 
 (async () => {

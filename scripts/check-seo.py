@@ -174,7 +174,7 @@ def audit(root=ROOT):
             image = data.get('image')
             if image not in (base + record['social']['image'], [base + record['social']['image']]):
                 fail(name, 'image structurée différente de la notice')
-            if not data.get('description') or ((author is not None or not in_review)
+            if not data.get('description') or ((author is not None or (not in_review and 'author' not in record))
                                                and not (data.get('author') or {}).get('name')):
                 fail(name, 'description structurée ou auteur absent')
             image_path = root / record['social']['image']

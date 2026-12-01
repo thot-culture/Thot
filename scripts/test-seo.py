@@ -105,6 +105,19 @@ class SEOTests(unittest.TestCase):
         self.assertFalse({'datePublished', 'dateModified', 'author'} & data.keys())
         self.assertEqual(seo.audit(self.root)['errors'], [])
 
+    def test_published_article_can_explicitly_be_unsigned(self):
+        del self.record['author']
+        with self.assertRaisesRegex(ValueError, 'Auteur'):
+            editorial.update(self.raw, self.record, self.config)
+        self.record['author'] = None
+        (self.root / 'assets/article-editorial.json').write_text(json.dumps(self.config), encoding='utf-8')
+        page = editorial.update(self.raw.replace('<p>La rédaction THOT</p>', ''), self.record, self.config)
+        self.article.write_text(page, encoding='utf-8')
+        data, = seo.Page(page).schemas
+        self.assertNotIn('author', data)
+        self.assertEqual(data['datePublished'], self.record['published'])
+        self.assertEqual(seo.audit(self.root)['errors'], [])
+
     def test_canonical_losing_project_prefix_is_rejected(self):
         self.mutate(self.base + 'articles/nouveau-1917.html', 'https://thot-culture.github.io/articles/nouveau-1917.html')
         self.assertTrue(any('canonique' in e for e in seo.audit(self.root)['errors']))
