@@ -214,11 +214,13 @@ if (!sitemap) report('sitemap.xml', 'fichier absent ou vide');
 else {
   const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decode(match[1]));
   for (const url of listed) checkURL('sitemap.xml', url);
-  for (const file of pages.keys()) {
+  for (const [file, page] of pages) {
     if (!file.endsWith('.html')) continue;
     const expected = file === 'index.html' ? base.href : new URL(file, base).href;
-    if (file === '404.html') {
-      if (listed.includes(expected)) report('sitemap.xml', 'La page 404 doit rester hors du sitemap');
+    const noindex = page.tags.some(({ name, attrs }) => name === 'meta' &&
+      attrs.get('name') === 'robots' && /\bnoindex\b/i.test(attrs.get('content') || ''));
+    if (file === '404.html' || noindex) {
+      if (listed.includes(expected)) report('sitemap.xml', `page non indexable présente : ${file}`);
       continue;
     }
     if (!listed.includes(expected)) report('sitemap.xml', `page absente : ${file}`);

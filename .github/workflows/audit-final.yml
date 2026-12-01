@@ -97,6 +97,11 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/thot-audit/node_modules
           THOT_OUTPUT_DIR: ${{ runner.temp }}/evidence/samaritains-carte
         run: node scripts/test-samaritains-map-browser.cjs
+      - name: Article sur l’odorat, carte et mini-jeux
+        env:
+          NODE_PATH: ${{ runner.temp }}/thot-audit/node_modules
+          THOT_OUTPUT_DIR: ${{ runner.temp }}/evidence/odorat
+        run: node scripts/test-odorat-browser.cjs
       - name: Performance mobile de laboratoire
         if: always()
         env:

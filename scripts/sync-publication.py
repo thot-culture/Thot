@@ -110,7 +110,7 @@ def story_fields(record, root, reading_times):
         "meta": (f'<div class="discovery-meta"><span>{e(catalogue["label"])}</span>'
                  f'<span class="reading-pill">{minutes} min de lecture</span></div>'),
         "published": published,
-        "author": e(record['author']['name']),
+        "author": e((record.get("author") or {}).get("name", "")),
     }
 
 
@@ -141,6 +141,7 @@ def standard_card(record, story, *, library=False):
 def featured_card(story):
     invitation = (f'\n        <p class="latest-story__invitation">{story["invitation"]}</p>'
                   if story["invitation"] else "")
+    attribution = f" · {story['author']}" if story["author"] else ""
     return f'''      <article class="latest-story" aria-labelledby="latest-title">
       <div class="latest-story__visual"><a href="{story['href']}" data-discovery-path aria-label="Lire l’article à la une : {story['title']}"><div class="discovery-photo discovery-photo--latest">
           {story['featured_photo']}
@@ -150,7 +151,7 @@ def featured_card(story):
         {story['meta']}
         <h3 id="latest-title"><a href="{story['href']}">{story['title']}</a></h3>
         <p>{story['description']}</p>{invitation}
-        <div class="latest-story__actions"><a class="discovery-primary" href="{story['href']}">Découvrir l’article <span aria-hidden="true">↗</span></a><span>{story['published']} · {story['author']}</span></div>
+        <div class="latest-story__actions"><a class="discovery-primary" href="{story['href']}">Découvrir l’article <span aria-hidden="true">↗</span></a><span>{story['published']}{attribution}</span></div>
       </div>
     </article>'''
 
@@ -228,6 +229,8 @@ def outputs(root=ROOT):
     for page in [*root.glob("*.html"), *(root / "articles").glob("*.html"), *(root / "explorer").rglob("*.html")]:
         name = page.relative_to(root).as_posix()
         head = Head(page.read_text(encoding="utf-8"))
+        if name.startswith("articles/") and by_slug[page.stem].get("in_review") is True and not head.noindex:
+            raise ValueError("Non-indexation manquante pour l’article en relecture : " + page.stem)
         if head.noindex:
             continue
         canonical = base if name == "index.html" else urljoin(base, name)

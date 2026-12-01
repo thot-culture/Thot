@@ -1122,6 +1122,96 @@
         "credit_url": "https://commons.wikimedia.org/wiki/File:Sandow_-_Sarony._LCCN91796077.jpg",
         "credit_link_label": "Notice de la photographie"
       }
+    },
+    {
+      "slug": "comment-fonctionne-odorat",
+      "layout": "authored",
+      "published": "2026-12-01",
+      "editorial_updated": "2026-12-01",
+      "author": null,
+      "headline": "Comment fonctionne notre odorat ?",
+      "seo": {
+        "title": "Comment fonctionne notre odorat ? | THOT",
+        "description": "Découvrez comment les molécules odorantes activent les récepteurs de notre nez et comment le cerveau transforme ces signaux en odeurs, grâce à des schémas et des jeux interactifs."
+      },
+      "social": {
+        "title": "Comment fonctionne notre odorat ?",
+        "description": "Découvrez comment les molécules odorantes activent les récepteurs de notre nez et comment le cerveau transforme ces signaux en odeurs, grâce à des schémas et des jeux interactifs.",
+        "image": "assets/social-cards/odorat.png",
+        "alt": "Coupe de profil d’une tête humaine. Des molécules viennent d’une orange, atteignent le haut du nez et déclenchent un signal du bulbe olfactif vers le cerveau."
+      },
+      "sources": {
+        "ref1": {
+          "kind": "institutional",
+          "label": "Fiche institutionnelle"
+        },
+        "ref2": {
+          "kind": "institutional",
+          "label": "Fiche institutionnelle"
+        },
+        "ref3": {
+          "kind": "secondary",
+          "label": "Revue scientifique"
+        },
+        "ref4": {
+          "kind": "secondary",
+          "label": "Revue scientifique"
+        },
+        "ref5": {
+          "kind": "primary",
+          "label": "Étude expérimentale"
+        },
+        "ref6": {
+          "kind": "primary",
+          "label": "Étude expérimentale"
+        },
+        "ref7": {
+          "kind": "secondary",
+          "label": "Revue scientifique"
+        },
+        "ref8": {
+          "kind": "primary",
+          "label": "Étude expérimentale"
+        },
+        "ref9": {
+          "kind": "primary",
+          "label": "Étude expérimentale"
+        },
+        "ref10": {
+          "kind": "secondary",
+          "label": "Revue scientifique"
+        },
+        "ref11": {
+          "kind": "secondary",
+          "label": "Revue systématique et méta-analyse"
+        },
+        "ref12": {
+          "kind": "secondary",
+          "label": "Consensus international"
+        },
+        "ref13": {
+          "kind": "institutional",
+          "label": "Fiche institutionnelle"
+        },
+        "ref14": {
+          "kind": "institutional",
+          "label": "Fiche institutionnelle"
+        }
+      },
+      "catalogue": {
+        "category": "sciences",
+        "label": "Sciences",
+        "keywords": "odorat olfaction nez cerveau récepteurs olfactifs neurosciences biologie goût mémoire anosmie",
+        "description": "Des molécules odorantes aux signaux électriques du cerveau : découvrez les mécanismes biologiques qui nous permettent de sentir le monde.",
+        "invitation": "Deux mini-jeux et une carte interactive",
+        "image": {
+          "src": "assets/images/odorat/odorat-couverture.webp",
+          "alt": "Coupe de profil d’une tête humaine. Des molécules viennent d’une orange, atteignent le haut du nez et déclenchent un signal du bulbe olfactif vers le cerveau.",
+          "width": 960,
+          "height": 504
+        },
+        "credit": "Illustration vectorielle originale pour THOT."
+      }
     }
   ],
   "home_articles": [
